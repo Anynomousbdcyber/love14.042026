@@ -1,0 +1,815 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Propose  My Girl </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Segoe UI', 'Dancing Script', 'Pacifico', 'Poppins', cursive, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-hearts i {
+            position: absolute;
+            display: block;
+            font-size: 1.8rem;
+            opacity: 0.5;
+            animation: floatHeart 10s linear infinite;
+            color: #ff4d6d;
+        }
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Colorful Balloons - more variety */
+        .balloon-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 70px;
+            height: 90px;
+            border-radius: 50%;
+            box-shadow: -3px 5px 12px rgba(0,0,0,0.2);
+            animation: riseBalloon 10s linear infinite;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.2s;
+        }
+        .balloon::after {
+            content: "✧";
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #b23c4a;
+            text-shadow: 0 0 2px white;
+        }
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            width: 2px;
+            height: 25px;
+            background: #aa4c5e;
+            transform: translateX(-50%);
+        }
+        @keyframes riseBalloon {
+            0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.95; bottom: -120px; }
+            70% { opacity: 0.9; }
+            100% { transform: translateX(calc(40px * (0.5 - var(--drift, 0)))) translateY(-100vh) rotate(10deg); opacity: 0.2; bottom: 120vh; }
+        }
+
+        /* main content */
+        .love-container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* GLOWING + SLIDING ANIMATION for main page title */
+        .glow-slide {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideGlow 4s ease-in-out infinite;
+        }
+        @keyframes slideGlow {
+            0% {
+                transform: translateX(-8px);
+                text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff8da1;
+            }
+            50% {
+                transform: translateX(8px);
+                text-shadow: 0 0 20px #ff1e4d, 0 0 30px #ffb3c6, 0 0 40px #ff4d6d;
+            }
+            100% {
+                transform: translateX(-8px);
+                text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff8da1;
+            }
+        }
+        .romance-message h1 {
+            font-size: 3.6rem;
+            background: linear-gradient(135deg, #c9184a, #ffb3c6, #ff4d6d, #ffb347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .romance-message p {
+            font-size: 1.3rem;
+            color: #590d22;
+            background: rgba(255,225,225,0.7);
+            display: inline-block;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-top: 8px;
+            box-shadow: 0 0 15px rgba(255,77,109,0.3);
+        }
+
+        /* Three gift boxes */
+        .gifts-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin: 2rem 0 3rem;
+            perspective: 800px;
+        }
+        .gift-card {
+            width: 230px;
+            background: radial-gradient(circle at 30% 20%, #fff0f3, #ffe5e9);
+            border-radius: 30px 30px 20px 20px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2), 0 0 0 8px #ffb7c5, 0 0 0 12px #ff8da1;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2,0.9,0.4,1.1);
+            text-align: center;
+            padding: 1rem 0.8rem 1.8rem;
+            position: relative;
+            animation: floatBox 3s infinite ease-in-out;
+        }
+        .gift-card:hover {
+            transform: translateY(-18px) scale(1.02);
+            box-shadow: 0 35px 45px rgba(0,0,0,0.3), 0 0 0 10px #ff6f91, 0 0 0 14px #ff4d6d;
+        }
+        .gift-card:nth-child(1) { animation-delay: 0s; }
+        .gift-card:nth-child(2) { animation-delay: 0.6s; }
+        .gift-card:nth-child(3) { animation-delay: 1.2s; }
+        @keyframes floatBox {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .gift-bow {
+            width: 60px;
+            height: 45px;
+            background: #ff4d6d;
+            position: relative;
+            margin: -25px auto 10px;
+            border-radius: 30% 30% 40% 40%;
+            box-shadow: 0 5px 8px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+        .gift-bow::before, .gift-bow::after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 45px;
+            background: #c9184a;
+            top: -15px;
+            border-radius: 50% 50% 40% 40%;
+        }
+        .gift-bow::before { left: -18px; transform: rotate(-30deg); }
+        .gift-bow::after { right: -18px; transform: rotate(30deg); }
+        .gift-body {
+            background: #ffb3c6;
+            border-radius: 20px;
+            padding: 20px 10px;
+        }
+        .gift-icon { font-size: 3.8rem; display: block; margin-bottom: 8px; }
+        .gift-title { font-size: 1.8rem; font-weight: bold; color: #800f2f; }
+        .gift-sub { font-size: 0.9rem; color: #a4133c; margin-top: 6px; font-style: italic; }
+
+        /* Page overlay - HORIZONTAL LAYOUT with MEDIUM VIDEO */
+        .page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.4s ease;
+            font-family: 'Segoe UI', 'Dancing Script', cursive;
+            overflow-y: auto;
+        }
+        .page-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .page-card {
+            width: 92%;
+            max-width: 1300px;
+            background: #fff9f9;
+            border-radius: 65px 45px 65px 45px;
+            box-shadow: 0 40px 60px rgba(0,0,0,0.5), 0 0 0 12px #ffb7c5, 0 0 0 18px #ff4d6d;
+            padding: 2rem 2rem 1.8rem;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .active .page-card {
+            transform: scale(1);
+        }
+        .page-card h2 {
+            font-size: 2.5rem;
+            color: #c9184a;
+            border-bottom: 3px dashed #ff99aa;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* HORIZONTAL THREE COLUMNS */
+        .horizontal-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0 1.8rem;
+            align-items: stretch;
+        }
+        .left-text, .right-text {
+            flex: 1;
+            min-width: 180px;
+            background: #fff0f3;
+            border-radius: 48px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #2d1b1f;
+            text-align: center;
+        }
+        .middle-photo {
+            flex: 1.5;
+            min-width: 240px;
+            background: #ffe5e9;
+            border-radius: 48px;
+            padding: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .middle-photo img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .middle-photo img:hover {
+            transform: scale(1.02);
+        }
+        
+        /* MEDIUM SIZE VIDEO FRAME */
+        .bottom-video {
+            margin-top: 1.2rem;
+            background: #ffe5e9;
+            border-radius: 48px;
+            padding: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .bottom-video video {
+            width: 70%;
+            max-width: 560px;
+            border-radius: 40px;
+            background: #000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: block;
+            margin: 0 auto;
+        }
+        .video-caption {
+            font-size: 0.9rem;
+            color: #a4133c;
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+        .close-page {
+            background: #ff4d6d;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 32px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 25px auto 0;
+            display: block;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #800f2f;
+        }
+        .close-page:hover {
+            transform: translateY(-2px);
+            background: #ff1e4d;
+            box-shadow: 0 7px 0 #800f2f;
+        }
+        .extra-deco {
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            text-align: center;
+            margin: 15px 0 5px;
+        }
+        .romantic-ribbon {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,220,225,0.95);
+            backdrop-filter: blur(8px);
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #800f2f;
+            font-weight: bold;
+            z-index: 30;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 0 12px rgba(255,77,109,0.5);
+            animation: gentlePulse 2s infinite;
+        }
+        @keyframes gentlePulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,77,109,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255,77,109,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,77,109,0); }
+        }
+        
+        @media (max-width: 850px) {
+            .horizontal-layout {
+                flex-direction: column;
+            }
+            .bottom-video video {
+                width: 95%;
+            }
+            .page-card h2 {
+                font-size: 1.8rem;
+            }
+            .romance-message h1 {
+                font-size: 2rem;
+            }
+            .gift-card {
+                width: 170px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .page-card {
+                padding: 1.2rem;
+            }
+            .left-text, .right-text {
+                font-size: 0.9rem;
+                padding: 1rem;
+            }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffdde1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff4d6d;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+<div class="balloon-field" id="balloonField"></div>
+
+<div class="love-container">
+    <div class="romance-message glow-slide">
+        <h1>💗✨ Glowing Love Forever ✨💗</h1>
+        <p>🌸 My Dear Love Tomar Jonno To Temon Kichu Korte pari Nai 🙂..... Dhur Theke Ai Sammano Gift🌸</p>
+    </div>
+
+    <div class="gifts-area">
+        <div class="gift-card" data-page="page1">
+            <div class="gift-bow"></div>
+            <div class="gift-body">
+                <span class="gift-icon">🎁💌</span>
+                <div class="gift-title">Promise</div>
+                <div class="gift-sub">I Respect You Forever❣️</div>
+            </div>
+        </div>
+
+        <div class="gift-card" data-page="page2">
+            <div class="gift-bow"></div>
+            <div class="gift-body">
+                <span class="gift-icon">💎💖</span>
+                <div class="gift-title">Dream Together</div>
+                <div class="gift-sub">Infinity Tour InsaAllah❣️</div>
+            </div>
+        </div>
+
+        <div class="gift-card" data-page="page3">
+            <div class="gift-bow"></div>
+            <div class="gift-body">
+                <span class="gift-icon">💘✨</span>
+                <div class="gift-title">Propose</div>
+                <div class="gift-sub">My Heart Is Always Loyal For You❣️</div>
+            </div>
+        </div>
+    </div>
+    <div class="romantic-ribbon">
+        ❤️ Click any gift → Open a page of love (medium video) ❤️
+    </div>
+</div>
+
+<!-- ========== PAGE 1: PROMISE (medium video) ========== -->
+<div id="page1Overlay" class="page-overlay">
+    <div class="page-card">
+        <h2>💝 The Promise Page 💝</h2>
+        <div class="horizontal-layout">
+            <div class="left-text">
+                🌹 <strong>My All Pomises</strong> 🌹<br><br>
+                My Dear Jaaaan 💓 Tomake To Onk Onk Onk Pomise Dici Kintu Koyta J Rakte Pereci Nijeo Valo Kore Bolte Parbo Na Jaaaan 💓 Ai jonno Ami Khub E Dukkito Jaaaan 💓 Ja Sasti Diba Matha  Pete Nibo Sommosa Nai. Tobe Tomake Pomise Dicci Samne Kokono Ami Ar Amar Pomise Vangbo Na InsaAllah ❤️
+            </div>
+            <div class="middle-photo">
+                <img src="taddy.jpg" alt="Romantic sunset promise" loading="lazy">
+            </div>
+            <div class="right-text">
+                💕 <strong>Always & Forever</strong> 💕<br><br>
+               Tmi Niccinte Thako Jaaaan 💓 Ami Amon Kichu Kokono Korbo Na Jegulote Tmi Kosto Pabe Jaaaaan 💓 Tmke Deya Pottekta Kotha Ami Rakhbo InsaAllah.Tmr Jonno Ami Ajibon e Aivabe loyal Thakbo Jaaaan. Tmi Aigulo Niye Kokono Tention Korio Na Akdom kmn I am Always Love You ❤️❤️❤️❤️❤️❤️❤️❤️❤️😘
+            </div>
+        </div>
+        <div class="bottom-video">
+            <video controls preload="metadata" poster="https://picsum.photos/id/20/600/340">
+                <source src="pomise.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <div class="video-caption">🎥 A glimpse of our promise — medium sized memory 🎥</div>
+        </div>
+        <div class="extra-deco">💗 Play The Video 💖</div>
+        <button class="close-page">Return to Gifts ✨</button>
+    </div>
+</div>
+
+<!-- ========== PAGE 2: ETERNITY (medium video) ========== -->
+<div id="page2Overlay" class="page-overlay">
+    <div class="page-card">
+        <h2>♾️ The Dream You tell Me💓 ♾️</h2>
+        <div class="horizontal-layout">
+            <div class="left-text">
+                ✨ <strong>Dream Talk Me  </strong> ✨<br><br>
+               Jaaan 💓 Tmi To Amake Boleco Tmr Onk Ghurte Valo Lage kintu Jaaaan 💓 Ami To Tomar Kace Nai Tai Tmr Sokh Gulo Puron Korte Pari Na Valo Vabe. Akn Korte Pari Na Akdin Thik e Korte Parbo Dekio Tmi. Tomar PottekTa Dream Ami Mone Rakci InsaAllah Sob Puron Korbo Amra Aksathe
+            </div>
+            <div class="middle-photo">
+                <img src="panda.jpg" alt="Eternity couple stars" loading="lazy">
+            </div>
+            <div class="right-text">
+                🌌 <strong>Dream List</strong> 🌌<br><br>
+                Tmr All Dream List........<br>
+👀 Look Hear 
+
+<br>1 . Tangual Hour 
+<br>2 . Hazz A Jabo 
+<br>3. JAPAN 🇯🇵 TOUR
+<br>4 .Maldeev Tour 
+<br>5 . Military Measium.
+
+<br># 5 No Ta Aibar Puron Hbe
+InsaAllah❤️❤️
+            </div>
+        </div>
+        <div class="bottom-video">
+            <video controls preload="metadata" poster="https://picsum.photos/id/29/600/340">
+                <source src="dream.mp4" type="video/mp4">
+                Eternal love in motion.
+            </video>
+            <div class="video-caption">🎬 "Forever is a word, but you are its meaning." 🎬</div>
+        </div>
+        <div class="extra-deco">✨ ∞ ✨ 💫</div>
+        <button class="close-page">Back to Magic 🎁</button>
+    </div>
+</div>
+
+<!-- ========== PAGE 3: DEVOTION (medium video) ========== -->
+<div id="page3Overlay" class="page-overlay">
+    <div class="page-card">
+        <h2>🔥 Popose 💞 🔥</h2>
+        <div class="horizontal-layout">
+            <div class="left-text">
+                🌙 <strong>Line For You </strong> 🌙<br><br>
+                Jaaaan 💓 Tomake niye Ki Likbo Sarajibon Likleo To Ses Hbe Na Jaaaan 💓 . Tobe Bises Kichu Line Likhi. Tmi Amar jibone Na Asle Ami Jante Partam Na Keu Kauke  Atota Poriman Valo Baste Pare Pakhi. Tmi Amar Jibone Aise Amar Jibon Ta Onk Sundor Kore Dico. ami Tomar Sathe Ajibon Aivabei Thakte Chai Jaaaaan 💓 Tmi Amake Aivabei Agliye Rekho Jaaaan 💓 Ami Tomar Hoye Theke Jete Baddho Pakhi. 
+
+
+Ar Ami Tomake Osomvob Valobasi. "I LOVE YOU❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️"
+
+"Ami To Onk Kichu boli Onk kotha sunai Tmk Amak Khoma Kore Dio Amar To Vuler Kono Ses Nai Jaaaan 💓 Tmr Raaaag O Uthai Pocur Amake Maaaf Kore Buk a Joriye Nio Jaaaaan 💓
+            </div>
+            <div class="middle-photo">
+                <img src="you.jpg" alt="Devotion heart nature" loading="lazy">
+            </div>
+            <div class="right-text">
+                💘 <strong>Love Bond</strong> 💘<br><br>
+               love you❤️❤️❤️❤️❤️❤️
+ <br>I love you 🧡🧡🧡🧡🧡🧡
+ <br>I love you 💛💛💛💛💛💛
+ <br>I love you 💚💚💚💚💚💚
+ <br>I love you💙💙💙💙💙💙
+ <br>I love you 💜💜💜💜💜💜
+ <br>I love you 🤎🤎🤎🤎🤎🤎
+ <br>I love you 🖤🖤🖤🖤🖤🖤
+ <br>I love you 🤍🤍🤍🤍🤍🤍
+ <br>Asole tomar moto keu Ar nei , Mon chay Tomake Sokto Kore Joriye Dore Boli vison valobasi Tomay💖💖💖💖💖💖💖
+            </div>
+        </div>
+        <div class="bottom-video">
+            <video controls preload="metadata" poster="https://picsum.photos/id/96/600/340">
+                <source src="kiss.mp4" type="video/mp4">
+                Devotion beyond words.
+            </video>
+            <div class="video-caption">🔥 A visual echo of my devotion — forever yours 🔥</div>
+        </div>
+        <div class="extra-deco">🔥 💘 🔥 💖</div>
+        <button class="close-page">Close & Cherish 🕊️</button>
+    </div>
+</div>
+
+<script>
+    // Create floating hearts background
+    function createFloatingHearts() {
+        const heartContainer = document.getElementById('floatingHearts');
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝', '🌹', '🌸', '💞', '💟'];
+        for (let i = 0; i < 55; i++) {
+            let heart = document.createElement('i');
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            let size = Math.random() * 32 + 18;
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 12 + 7 + 's';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            heart.style.opacity = Math.random() * 0.55 + 0.2;
+            heartContainer.appendChild(heart);
+        }
+    }
+
+    // generate MORE VARIETY COLOR BALLOONS
+    function createBalloons(count = 45) {
+        const balloonField = document.getElementById('balloonField');
+        balloonField.innerHTML = '';
+        const vibrantGradients = [
+            'radial-gradient(circle at 30% 30%, #FF6B8B, #FF3B5C)', // red-pink
+            'radial-gradient(circle at 30% 30%, #FFB347, #FF8C42)', // orange
+            'radial-gradient(circle at 30% 30%, #FFD966, #FFC107)', // golden
+            'radial-gradient(circle at 30% 30%, #6BCB77, #4CAF50)', // green
+            'radial-gradient(circle at 30% 30%, #4D96FF, #2B6ED7)', // blue
+            'radial-gradient(circle at 30% 30%, #C084FC, #A855F7)', // purple
+            'radial-gradient(circle at 30% 30%, #FF99CC, #FF66B2)', // baby pink
+            'radial-gradient(circle at 30% 30%, #FFA07A, #FF7F50)', // coral
+            'radial-gradient(circle at 30% 30%, #FDE047, #EAB308)', // sunny yellow
+            'radial-gradient(circle at 30% 30%, #38BDF8, #0284C7)'  // sky
+        ];
+        for (let i = 0; i < count; i++) {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            let scale = 0.6 + Math.random() * 1.0;
+            balloon.style.transform = `scale(${scale})`;
+            balloon.style.left = Math.random() * 95 + 2.5 + '%';
+            const duration = 8 + Math.random() * 15;
+            const delay = Math.random() * 20;
+            balloon.style.animation = `riseBalloon ${duration}s linear infinite`;
+            balloon.style.animationDelay = `${delay}s`;
+            const drift = (Math.random() - 0.5) * 85;
+            balloon.style.setProperty('--drift', drift);
+            const randomGradient = vibrantGradients[Math.floor(Math.random() * vibrantGradients.length)];
+            balloon.style.background = randomGradient;
+            // extra sparkle on balloon
+            let sparkSpan = document.createElement('span');
+            sparkSpan.innerHTML = '✨';
+            sparkSpan.style.position = 'absolute';
+            sparkSpan.style.top = '15%';
+            sparkSpan.style.right = '15%';
+            sparkSpan.style.fontSize = '14px';
+            sparkSpan.style.opacity = '0.8';
+            balloon.appendChild(sparkSpan);
+            
+            balloon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                balloon.style.transform = `scale(1.4)`;
+                balloon.style.opacity = '0';
+                setTimeout(() => { if(balloon.parentNode) balloon.remove(); }, 300);
+                for(let h=0; h<16; h++) {
+                    let mini = document.createElement('div');
+                    mini.innerHTML = ['❤️','💖','💕','💗','✨'][Math.floor(Math.random()*5)];
+                    mini.style.position = 'fixed';
+                    mini.style.left = (e.clientX + (Math.random()-0.5)*70) + 'px';
+                    mini.style.top = (e.clientY + (Math.random()-0.5)*60) + 'px';
+                    mini.style.fontSize = '22px';
+                    mini.style.pointerEvents = 'none';
+                    mini.style.zIndex = '9999';
+                    mini.style.transition = 'all 0.8s ease-out';
+                    document.body.appendChild(mini);
+                    setTimeout(() => {
+                        mini.style.transform = 'translateY(-80px) rotate(30deg)';
+                        mini.style.opacity = '0';
+                        setTimeout(() => mini.remove(), 900);
+                    }, 10);
+                }
+            });
+            balloonField.appendChild(balloon);
+        }
+    }
+
+    function maintainBalloons() {
+        setInterval(() => {
+            const field = document.getElementById('balloonField');
+            if(field.children.length < 28) createBalloons(18);
+            else if(field.children.length > 60) {
+                let extra = field.children.length - 48;
+                for(let i=0; i<extra && field.children.length>0; i++) field.removeChild(field.children[0]);
+            }
+        }, 20000);
+    }
+
+    // setup page overlays with horizontal layout & medium video
+    function setupGiftPages() {
+        const page1 = document.getElementById('page1Overlay');
+        const page2 = document.getElementById('page2Overlay');
+        const page3 = document.getElementById('page3Overlay');
+        const allOverlays = [page1, page2, page3];
+        
+        function closeAllPages() {
+            allOverlays.forEach(overlay => {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        document.querySelectorAll('.close-page').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeAllPages();
+                for(let i=0;i<24;i++) {
+                    let spark = document.createElement('div');
+                    spark.innerHTML = '💖';
+                    spark.style.position = 'fixed';
+                    spark.style.left = (e.clientX + (Math.random()-0.5)*130) + 'px';
+                    spark.style.top = (e.clientY + (Math.random()-0.5)*90) + 'px';
+                    spark.style.fontSize = '22px';
+                    spark.style.pointerEvents = 'none';
+                    spark.style.transition = 'all 0.7s';
+                    spark.style.opacity = '0.9';
+                    document.body.appendChild(spark);
+                    setTimeout(() => {
+                        spark.style.transform = 'translateY(-45px) scale(0.4)';
+                        spark.style.opacity = '0';
+                        setTimeout(() => spark.remove(), 700);
+                    }, 10);
+                }
+            });
+        });
+        
+        const gift1 = document.querySelector('.gift-card[data-page="page1"]');
+        const gift2 = document.querySelector('.gift-card[data-page="page2"]');
+        const gift3 = document.querySelector('.gift-card[data-page="page3"]');
+        
+        function openPageWithEffect(overlay, giftElement) {
+            if(!overlay) return;
+            closeAllPages();
+            const rect = giftElement.getBoundingClientRect();
+            for(let i=0;i<42;i++) {
+                let particle = document.createElement('div');
+                particle.innerHTML = ['💗','💖','💕','✨','🎁','💘','📸','🎥','🌹','💎'][Math.floor(Math.random()*10)];
+                particle.style.position = 'fixed';
+                particle.style.left = rect.left + rect.width/2 + (Math.random()-0.5)*90 + 'px';
+                particle.style.top = rect.top + rect.height/2 + (Math.random()-0.5)*80 + 'px';
+                particle.style.fontSize = (18+Math.random()*26)+'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                particle.style.transition = 'transform 0.8s ease-out, opacity 0.8s';
+                document.body.appendChild(particle);
+                setTimeout(() => {
+                    particle.style.transform = `translate(${(Math.random()-0.5)*180}px, ${-110 - Math.random()*120}px) rotate(${Math.random()*100}deg)`;
+                    particle.style.opacity = '0';
+                    setTimeout(() => particle.remove(), 800);
+                }, 10);
+            }
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.body.style.background = 'linear-gradient(145deg, #ffe0e7, #ffb0be)';
+            setTimeout(() => {
+                document.body.style.background = 'linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%)';
+            }, 500);
+        }
+        
+        gift1.addEventListener('click', () => openPageWithEffect(page1, gift1));
+        gift2.addEventListener('click', () => openPageWithEffect(page2, gift2));
+        gift3.addEventListener('click', () => openPageWithEffect(page3, gift3));
+        
+        allOverlays.forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if(e.target === overlay) closeAllPages();
+            });
+        });
+    }
+    
+    function extraLoveSparkles() {
+        setInterval(() => {
+            let spark = document.createElement('div');
+            spark.innerHTML = '✨';
+            spark.style.position = 'fixed';
+            spark.style.fontSize = '30px';
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.top = Math.random() * 100 + '%';
+            spark.style.pointerEvents = 'none';
+            spark.style.zIndex = '999';
+            spark.style.opacity = 0.85;
+            spark.style.animation = 'floatHeart 2s ease-out forwards';
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 2000);
+        }, 2500);
+    }
+    
+    function rotateTitleWithGlow() {
+        const titles = ["💗✨ Glowing Love Forever ✨💗", "💖 Colorful Balloons & Promises 💖", "✨ Three Gifts of Eternity ✨", "💕 Our Hearts Slide Together 💕"];
+        let idx = 0;
+        setInterval(() => {
+            const h1 = document.querySelector('.romance-message h1');
+            if(h1) {
+                h1.style.opacity = '0.7';
+                setTimeout(() => {
+                    h1.innerHTML = titles[idx % titles.length];
+                    h1.style.opacity = '1';
+                }, 150);
+                idx++;
+            }
+        }, 5200);
+    }
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        createFloatingHearts();
+        createBalloons(48);
+        maintainBalloons();
+        setupGiftPages();
+        extraLoveSparkles();
+        rotateTitleWithGlow();
+        setInterval(() => {
+            const msgs = ['❤️ Love is glowing everywhere ❤️', '💌 You are my everything 💌', '🌸 Balloons of joy around us 🌸', '⭐ Our story is timeless ⭐', '🎈 Colorful love in the air 🎈'];
+            const ribbon = document.querySelector('.romantic-ribbon');
+            if(ribbon) {
+                let newMsg = msgs[Math.floor(Math.random() * msgs.length)];
+                ribbon.style.opacity = '0.7';
+                setTimeout(() => {
+                    ribbon.innerText = newMsg + ' ✨';
+                    ribbon.style.opacity = '1';
+                }, 150);
+            }
+        }, 6000);
+    });
+</script>
+</body>
+</html>
